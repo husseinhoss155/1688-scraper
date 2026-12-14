@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "1688"
+version = "1.0.0"
+description = "Scrape 1688 Global product search results in one line of Python. No browser, no API key."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+dependencies = ["curl_cffi>=0.7.0", "pandas>=2.0", "openpyxl>=3.1"]
+keywords = ["1688", "scraper", "alibaba", "dropshipping", "web-scraping", "curl-cffi"]
+
+[project.scripts]
+scraper1688 = "scraper_1688:cli"
+
+[tool.setuptools]
+py-modules = ["scraper_1688"]

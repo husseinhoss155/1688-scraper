@@ -1,0 +1,4 @@
+# one keyword per line, lines starting with # are ignored
+Household appliances
+phone case
+led light
