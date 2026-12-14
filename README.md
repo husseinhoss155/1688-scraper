@@ -108,6 +108,9 @@ The tests run against a fake server, so they need no internet.
 - Unofficial tool for research and educational use. You are responsible for following 1688's terms and the laws that apply to you.
 - If it stops working, the site probably changed its API. Open an issue and I'll look at it.
 
+## 📝 Article
+[Scrape 1688 product search in one line of Python](https://dev.to/al_husseinelabeedy_2869/scrape-1688-product-search-in-one-line-of-python-no-browser-no-api-key-180m)
+
 ## ☕ Support
 If this saved you time, a tip keeps it maintained:
 
