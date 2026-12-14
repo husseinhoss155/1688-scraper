@@ -19,6 +19,8 @@ save(offers, "appliances.xlsx")
 
 That's it. 👆 Every offer comes back with title, price, MOQ, supplier, images, services and the product link.
 
+<p align="center"><img src="assets/demo.png" alt="Excel output" width="800"></p>
+
 ## ✨ Why this one
 - **Function, not framework.** `import`, call, done. A CLI exists too, but you don't need it.
 - **Fast.** 5 parallel workers by default (`workers=`), polite 0.5 s delay (`delay=`). Both optional.
