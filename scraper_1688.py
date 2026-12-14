@@ -15,6 +15,7 @@ import hashlib
 import json
 import math
 import os
+import socket
 import threading
 import time
 import uuid
@@ -25,7 +26,7 @@ from pathlib import Path
 from curl_cffi import requests
 
 __all__ = ["search", "save", "load_keywords"]
-__version__ = "1.0.0"
+__version__ = "1.0.1"
 
 _APPKEY = "12574478"
 _API = "mtop.cbu.global.marketing.search.keyword.query"
@@ -68,16 +69,25 @@ def search(
 
     seen: set[str] = set()
     rows: list[dict] = []
+    dups = filtered = 0
     for kw in keywords:
         for offer in _search_keyword(kw, pages, cfg):
             oid = str(offer.get("offerId", ""))
             if oid and oid in seen:
+                dups += 1
                 continue
             seen.add(oid)
             row = _flatten(offer, kw, currency)
             if _passes(row, min_price, max_price, max_moq):
                 rows.append(row)
-    _log(cfg, f"Done: {len(rows)} offers")
+            else:
+                filtered += 1
+    extra = []
+    if dups:
+        extra.append(f"{dups} duplicates skipped (1688 repeats some products across pages)")
+    if filtered:
+        extra.append(f"{filtered} removed by your filters")
+    _log(cfg, f"Done: {len(rows)} offers" + (f" ({'; '.join(extra)})" if extra else ""))
     return rows
 
 
@@ -205,10 +215,22 @@ def _fetch(client, kw, page, page_id, session_id, cfg) -> dict:
 def _search_keyword(kw: str, pages: int, cfg: _Cfg) -> list[dict]:
     main = _Client(cfg)
     page_id = uuid.uuid4().hex
-    try:
-        first = _fetch(main, kw, 1, page_id, None, cfg)
-    except RuntimeError as e:
-        _log(cfg, f"[{kw}] failed: {e}")
+    first = None
+    for attempt in range(1, 4):
+        try:
+            first = _fetch(main, kw, 1, page_id, None, cfg)
+            if first["offers"]:
+                break
+            _log(cfg, f"[{kw}] page 1 came back empty (attempt {attempt}/3), "
+                      "retrying with a fresh session...")
+        except RuntimeError as e:
+            _log(cfg, f"[{kw}] page 1 failed (attempt {attempt}/3): {e}")
+        main = _Client(cfg)
+        page_id = uuid.uuid4().hex
+        time.sleep(3 * attempt)
+    if not first or not first["offers"]:
+        _log(cfg, f"[{kw}] no results. 1688 may be rate-limiting you: wait a minute, "
+                  "use workers=1 and a larger delay, or add a proxy.")
         return []
 
     total = first["total"]
@@ -224,32 +246,45 @@ def _search_keyword(kw: str, pages: int, cfg: _Cfg) -> list[dict]:
 
     if todo:
         local = threading.local()
+        warmup = threading.Lock()   # serialises each thread's first request (DNS lookup)
 
         def work(p):
             try:
-                if not hasattr(local, "client"):
+                is_first = not hasattr(local, "client")
+                if is_first:
                     local.client = _Client(cfg)
                 time.sleep(cfg.delay)
+                if is_first:
+                    with warmup:        # one DNS lookup at a time, then requests run in parallel
+                        try:
+                            socket.getaddrinfo("h5api.m.1688.com", 443)
+                        except OSError:
+                            pass
                 res = _fetch(local.client, kw, p, page_id, first["session_id"], cfg)
                 _log(cfg, f"[{kw}] page {p}/{last}: {len(res['offers'])} offers")
                 return p, res["offers"]
             except Exception as e:
-                _log(cfg, f"[{kw}] page {p}: {e}")
+                _log(cfg, f"[{kw}] page {p}: {str(e)[:140]} (will retry)")
                 return p, []
 
         with ThreadPoolExecutor(max_workers=cfg.workers) as pool:
             for p, offers in pool.map(work, todo):
                 by_page[p] = offers
 
-        # safety net: retry any empty page one by one with the main session
+        # safety net: retry any empty page one by one, fresh session, growing wait
         for p in todo:
-            if not by_page.get(p):
+            for attempt in range(1, 4):
+                if by_page.get(p):
+                    break
                 try:
-                    time.sleep(cfg.delay)
-                    by_page[p] = _fetch(main, kw, p, page_id, first["session_id"], cfg)["offers"]
-                    _log(cfg, f"[{kw}] page {p}/{last}: retried, {len(by_page[p])} offers")
-                except Exception:
-                    pass
+                    time.sleep(cfg.delay + 2 * attempt)
+                    cl = main if attempt == 1 else _Client(cfg)
+                    by_page[p] = _fetch(cl, kw, p, page_id,
+                                        first["session_id"], cfg)["offers"]
+                    _log(cfg, f"[{kw}] page {p}/{last}: retry {attempt}, "
+                              f"{len(by_page[p])} offers")
+                except Exception as e:
+                    _log(cfg, f"[{kw}] page {p}: retry {attempt} failed: {e}")
 
     return [o for p in sorted(by_page) for o in by_page[p]]
 
