@@ -29,7 +29,7 @@ That's it. 👆 Every offer comes back with title, price, MOQ, supplier, images,
 
 ## 📦 Install
 ```bash
-git clone https://github.com/YOUR_GITHUB_USERNAME/1688-scraper.git
+git clone https://github.com/husseinhoss155/1688-scraper.git
 cd 1688-scraper
 pip install -r requirements.txt
 ```
