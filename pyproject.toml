@@ -10,7 +10,7 @@ readme = "README.md"
 requires-python = ">=3.9"
 license = { text = "MIT" }
 dependencies = ["curl_cffi>=0.7.0", "pandas>=2.0", "openpyxl>=3.1"]
-keywords = ["1688", "scraper", "alibaba", "dropshipping", "web-scraping", "curl-cffi"]
+keywords = ["1688", "scraper", "alibaba", "web-scraping", "curl-cffi"]
 
 [project.scripts]
 scraper1688 = "scraper_1688:cli"
