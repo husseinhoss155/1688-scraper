@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.3
+- README screenshot now loads on the PyPI page (absolute image URL).
+- License field uses the SPDX form (`MIT`), removing the setuptools deprecation warning.
+
 ## 1.0.2
 - Package keywords cleaned up for the PyPI page.
 - README badge formatting fixed.
