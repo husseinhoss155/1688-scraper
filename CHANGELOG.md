@@ -1,0 +1,12 @@
+# Changelog
+
+## 1.0.2
+- Package keywords cleaned up for the PyPI page.
+- README badge formatting fixed.
+
+## 1.0.1
+- Retries and fresh sessions on network errors, DNS warm-up for parallel workers.
+- Clearer logging for failed and duplicate pages.
+
+## 1.0.0
+- First release: `search()` and `save()` for 1688 Global keyword search, xlsx / csv / json export, optional proxy.
