@@ -7,7 +7,7 @@ No browser. No API key. Proxy optional. Excel / CSV / JSON out.</p>
   <img src="https://img.shields.io/badge/license-MIT-green" alt="MIT">
   <img src="https://img.shields.io/badge/browser-not%20needed-brightgreen" alt="No browser">
   <a href="https://www.paypal.me/husseinhoss155"><img src="https://img.shields.io/badge/Tip%20me-PayPal-00457C?logo=paypal&logoColor=white" alt="Tip via PayPal"></a>
-    <a href="https://pypi.org/project/1688/"><img src="https://img.shields.io/pypi/v/1688" alt="PyPI version"></a>
+  <a href="https://pypi.org/project/1688/"><img src="https://img.shields.io/pypi/v/1688" alt="PyPI version"></a>
 </p>
 
 ```python
