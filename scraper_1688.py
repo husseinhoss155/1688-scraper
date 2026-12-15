@@ -26,7 +26,7 @@ from pathlib import Path
 from curl_cffi import requests
 
 __all__ = ["search", "save", "load_keywords"]
-__version__ = "1.0.2"
+__version__ = "1.0.3"
 
 _APPKEY = "12574478"
 _API = "mtop.cbu.global.marketing.search.keyword.query"
