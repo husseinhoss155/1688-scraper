@@ -2,6 +2,8 @@
 <p align="center"><b>Scrape 1688 Global product search results in one line of Python.</b><br>
 No browser. No API key. Proxy optional. Excel / CSV / JSON out.</p>
 
+<p align="center"><sub>1688 爬虫 · 阿里巴巴 1688 商品搜索抓取 · Python 导出 Excel / CSV / JSON</sub></p>
+
 <p align="center">
   <img src="https://img.shields.io/badge/python-3.9%2B-blue" alt="Python 3.9+">
   <img src="https://img.shields.io/badge/license-MIT-green" alt="MIT">
@@ -21,7 +23,7 @@ That's it. 👆 Every offer comes back with title, price, MOQ, supplier, images,
 
 <p align="center"><img src="https://raw.githubusercontent.com/husseinhoss155/1688-scraper/main/assets/demo.gif" alt="Search, save, open in Excel" width="800"></p>
 
-## ✨ Why this one
+## ✨ Why this 1688 scraper
 - **Function, not framework.** `import`, call, done. A CLI exists too, but you don't need it.
 - **Fast.** 5 parallel workers by default (`workers=`), polite 0.5 s delay (`delay=`). Both optional.
 - **No browser, no Selenium, no API key.** Pure HTTP with Chrome TLS fingerprint ([curl_cffi](https://github.com/lexiforest/curl_cffi)).
@@ -38,7 +40,7 @@ pip install -r requirements.txt
 ```
 or from PyPI: `pip install 1688` (then `from scraper_1688 import search, save`)
 
-## 🚀 Usage
+## 🚀 Scrape 1688 products to Excel, CSV or JSON
 
 ```python
 from scraper_1688 import search, save, load_keywords
@@ -94,7 +96,7 @@ python scraper_1688.py "phone case" --proxy http://user:pass@host:port
 ```
 Tips: rotating residential proxies work best with higher `workers`. If you see token errors with a rotating proxy, try a sticky-session proxy. Lower `workers` and raise `delay` if you get blocked.
 
-## 📊 What you get
+## 📊 What you get: 1688 product data fields
 `keyword, offerId, title, price, currency, price_text, price_cny, moq, company, loginId, memberId, image, all_images, services, certifications, url`
 
 ## 🧪 Tests
