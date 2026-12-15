@@ -4,13 +4,31 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "1688"
-version = "1.0.3"
-description = "Scrape 1688 Global product search results in one line of Python. No browser, no API key."
+version = "1.0.4"
+description = "1688 scraper in Python: search 1688 Global products and export to Excel, CSV or JSON in one line. No browser, no API key."
 readme = "README.md"
 requires-python = ">=3.9"
 license = "MIT"
 dependencies = ["curl_cffi>=0.7.0", "pandas>=2.0", "openpyxl>=3.1"]
-keywords = ["1688", "scraper", "alibaba", "web-scraping", "curl-cffi"]
+keywords = ["1688", "1688-scraper", "1688-api", "alibaba", "scraper", "web-scraping", "product-search", "excel", "csv", "curl-cffi", "python"]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Intended Audience :: Developers",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Internet :: WWW/HTTP",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+]
+
+[project.urls]
+Homepage = "https://github.com/husseinhoss155/1688-scraper"
+Repository = "https://github.com/husseinhoss155/1688-scraper"
+Issues = "https://github.com/husseinhoss155/1688-scraper/issues"
+Changelog = "https://github.com/husseinhoss155/1688-scraper/blob/main/CHANGELOG.md"
+Article = "https://dev.to/al_husseinelabeedy_2869/scrape-1688-product-search-in-one-line-of-python-no-browser-no-api-key-180m"
 
 [project.scripts]
 scraper1688 = "scraper_1688:cli"

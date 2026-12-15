@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.4
+- PyPI metadata: classifiers, project links, more search keywords.
+- README headings and a Chinese keyword line for search.
+
 ## 1.0.3
 - README screenshot now loads on the PyPI page (absolute image URL).
 - License field uses the SPDX form (`MIT`), removing the setuptools deprecation warning.
